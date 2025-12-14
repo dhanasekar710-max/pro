@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Safety Assistant</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>🛡️ Disaster Safety Assistant</h1>
+        <p>Smart Real-Time Guidance for Natural Disaster Preparedness</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Real-Time Location Risk -->
+        <section class="card">
+            <h2><span class="material-icons">travel_explore</span> Location Risk Prediction</h2>
+            <p>Select your region to check potential disaster vulnerability</p>
+
+            <select id="locationSelect">
+                <option value="">-- Select Area Type --</option>
+                <option value="High">Coastal Region (Cyclone, Flood Risk)</option>
+                <option value="Medium">Urban Metro City (Fire, Earthquake Risk)</option>
+                <option value="Low">Hilly & Rural Region (Landslide Risk)</option>
+            </select>
+            <button onclick="showRisk()">Check Risk Level</button>
+            <p id="riskOutput"></p>
+        </section>
+
+        <!-- Disaster Safety Tips -->
+        <section class="card">
+            <h2><span class="material-icons">security</span> Safety Guidelines by Disaster</h2>
+
+            <select id="disasterSelect">
+                <option value="">-- Select Disaster --</option>
+                <option value="Flood">Flood</option>
+                <option value="Earthquake">Earthquake</option>
+                <option value="Cyclone">Cyclone</option>
+                <option value="Fire">Fire Accident</option>
+                <option value="Tsunami">Tsunami</option>
+                <option value="Landslide">Landslide</option>
+            </select>
+
+            <button onclick="showTips()">View Safety Tips</button>
+            <p id="tipsOutput"></p>
+        </section>
+        <!-- Emergency Kit Checklist -->
+        <section class="card">
+            <h2><span class="material-icons">list_alt</span> Family Emergency Preparedness Kit</h2>
+            <ul>
+                <li>✔ First aid kit & essential medicines</li>
+                <li>✔ Water & food stock (3–7 days)</li>
+                <li>✔ Flashlight, radio & batteries</li>
+                <li>✔ Power bank & emergency charging</li>
+                <li>✔ ID proofs & important documents in waterproof cover</li>
+                <li>✔ Emergency phone numbers list</li>
+                <li>✔ Portable torch & whistle for signal</li>
+                <li>✔ Keep extra clothing & blankets</li>
+            </ul>
+        </section>
+
+        <!-- Emergency Contacts -->
+         
+        <section class="card">
+            <h2><span class="material-icons">call</span> National Emergency Helplines</h2>
+            <p class="call-link" onclick="callnumber('1070')"><b>Disaster Management:</b> 1070</p>
+            <p class="call-link" onclick="callnumber('101')"><b>Fire & Rescue:</b> 101</p>
+            <p class="call-link" onclick="('108')"><b>Ambulance:</b> 108</p>
+            <p class="call-link" callnumber="('100')"><b>Police:</b> 100</p>
+            <p  class="call-link" callnumber="('1098')"><b>Child Helpline:</b> 1098</p>
+        </section>
+
+        <!-- Govt Alerts -->
+        <section class="card">
+    <h2><span class="material-icons">public</span> Official Information & Alerts</h2>
+
+    <p>🛰 IMD Weather Alerts –
+        <a href="https://imd.gov.in" target="_blank" class="gov-link">
+            imd.gov.in
+        </a>
+    </p>
+
+    <p>🛰 NDMA Guidelines –
+        <a href="https://ndma.gov.in" target="_blank" class="gov-link">
+            ndma.gov.in
+        </a>
+    </p>
+
+    <p>🛰 National Disaster Dashboard –
+        <a href="https://www.india.gov.in" target="_blank" class="gov-link">
+            india.gov.in
+        </a>
+    </p>
+</section>
+
+        <!-- SOS Action -->
+        <section class="card">
+            <h2><span class="material-icons">warning</span> SOS Quick Safety Actions</h2>
+            <ul>
+                <li>📍 Send current GPS location in emergency</li>
+                <li>📍 Turn off electricity & gas supply</li>
+                <li>📍 Avoid bridges & weak buildings</li>
+                <li>📍 Don’t panic & don’t spread rumors</li>
+            </ul>
+        </section>
+
+        <!-- Plan Download -->
+        <section class="card">
+    <h2>
+        <span class="material-icons">file_download</span>
+        Download Family Emergency Plan
+    </h2>      
+  <button onclick="location.href='document/FamilyDisasterPlan.pdf'"></button>
+</section>
+   
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Disaster Safety Platform | Stay Alert, Stay Safe
+    </footer>
+
+    <script src="script.js"></script>
+    <!-- MODAL OVERLAY -->
+<div id="modalOverlay" class="modal-overlay" onclick="closeModal()">
+
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <h2 id="modalTitle"></h2>
+        <p id="modalContent"></p>
+        <button onclick="closeModal()">Close</button>
+    </div>
+
+</div>
+
+</body>
+</html>
